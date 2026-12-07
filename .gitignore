@@ -1,0 +1,8 @@
+﻿.env
+Gemini API Key.txt
+session_handle.json
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+wake_words/*.ppn

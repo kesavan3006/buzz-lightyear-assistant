@@ -1,0 +1,15 @@
+google-genai
+pyaudio
+pvporcupine
+PySide6
+AppOpener
+pycaw
+comtypes
+screen-brightness-control
+pyautogui
+pyperclip
+psutil
+mss
+Pillow
+keyboard
+python-dotenv
