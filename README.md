@@ -25,7 +25,28 @@ A real-time voice assistant for Windows 11 built around the Gemini Live API, a f
 
 ## Setup on Windows 11
 
-1. **Create and activate a virtual environment** (Python 3.11 or 3.12 recommended):
+1. **Install dependencies:**
    ```powershell
-   python -m venv venv
-   .\venv\Scripts\activate
+   pip install -r requirements.txt
+   ```
+
+   If `PySide6` throws a DLL load error on your system, pin `PySide6==6.8.0`:
+   ```powershell
+   pip uninstall -y PySide6 PySide6-Essentials PySide6-Addons PySide6-WebEngine PySide6-Pdf shiboken6
+   pip install PySide6==6.8.0
+   ```
+
+2. **Configure environment variables:**
+   Create a `.env` file in the project root (do not commit `.env` to Git):
+   ```env
+   GEMINI_API_KEY=your_gemini_api_key_here
+   PICOVOICE_ACCESS_KEY=
+   BUZZ_PPN_PATH=wake_words/buzz_windows.ppn
+   BUZZ_LIGHTYEAR_PPN_PATH=wake_words/buzz_lightyear_windows.ppn
+   ```
+   Leaving `PICOVOICE_ACCESS_KEY` blank runs Buzz in `Ctrl+Space` hotkey mode without requiring a Picovoice trial key.
+
+3. **Run Buzz:**
+   ```powershell
+   python main.py
+   ```
